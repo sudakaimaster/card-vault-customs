@@ -63,6 +63,32 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(10,14,23,0.82);back
   .nav-links{display:none;}
   .menu-btn{display:flex;}
 }
+/* Keeps the logo, order button and menu on one line without widening the page. */
+@media (max-width:480px){
+  .nav{padding:0 14px;}
+  header.site .logo{font-size:14px;letter-spacing:1px;gap:7px;}
+  .nav-right{gap:8px;}
+  .cart{padding:8px 11px;font-size:12.5px;white-space:nowrap;}
+}
+@media (max-width:380px){
+  header.site .logo{font-size:12.5px;letter-spacing:.5px;}
+}
+
+/* ---------- Real cards for sale (homepage preview + cards.html) ---------- */
+.rc-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;}
+.rc-card{display:block;width:100%;max-width:320px;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:border-color .15s ease,transform .15s ease;}
+.rc-card:hover{border-color:rgba(216,178,90,0.5);transform:translateY(-4px);}
+.rc-card:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+.rc-photo{position:relative;aspect-ratio:1;background:#050608;}
+.rc-photo img{width:100%;height:100%;object-fit:contain;display:block;}
+.rc-flag{position:absolute;top:12px;left:12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:600;padding:4px 12px;}
+.rc-card.is-sold img{opacity:.45;}
+.rc-body{padding:18px 20px 20px;}
+.rc-body h3{font-size:18px;font-weight:700;margin:10px 0 4px;}
+.rc-body p{color:var(--muted);font-size:13.5px;margin-bottom:12px;}
+.rc-grade{display:inline-block;color:var(--gold);border:1px solid rgba(216,178,90,0.4);border-radius:999px;font-size:12px;font-weight:600;padding:3px 10px;}
+.rc-price{color:var(--gold);font-weight:700;font-size:17px;}
+.rc-price span{color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.5px;}
 
 /* ---------- Email capture popup ---------- */
 .ecap{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(5,8,14,0.74);backdrop-filter:blur(4px);}

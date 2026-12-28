@@ -153,11 +153,15 @@
     .products { grid-template-columns: 1fr; }
     .steps { grid-template-columns: 1fr; }
   }
+  @media (max-width: 480px) {
+    .show-thumbs { gap: 10px; }
+    .show-thumb { width: 68px; }
+  }
 </style>
 </head>
 <body>
 
-  <div class="announce">★ Free shipping on orders over $75 CAD &nbsp;·&nbsp; Buy 1 Get 1 50% Off ★</div>
+  <div class="announce">★ Free shipping on custom orders over $75 CAD &nbsp;·&nbsp; Buy 1 Get 1 50% Off ★</div>
 
   <header class="site">
     <div class="wrap nav">
@@ -170,7 +174,8 @@
         <span class="wm">CARD<i>VAULT</i>CUSTOMS</span>
       </div>
       <nav class="nav-links">
-        <a href="design-page.html">Shop</a>
+        <a href="design-page.html">Custom Cards</a>
+        <a href="cards.html">Real Cards</a>
         <a href="#how">How It Works</a>
         <a href="faq.html">FAQ</a>
       </nav>
@@ -182,7 +187,8 @@
       </div>
     </div>
     <nav class="mobile-menu" id="mobileMenu">
-      <a href="design-page.html">Shop</a>
+      <a href="design-page.html">Custom Cards</a>
+      <a href="cards.html">Real Cards</a>
       <a href="#how">How It Works</a>
       <a href="faq.html">FAQ</a>
     </nav>
@@ -246,6 +252,19 @@
     </div>
   </section>
 
+  <!-- REAL CARDS: filled from cards-data.js, stays hidden when nothing is for sale -->
+  <section id="cards-for-sale" hidden>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">From Our Collection</div>
+        <h2>Real Cards For Sale</h2>
+        <p>Graded slabs and raw cards, separate from our custom-made ones.</p>
+      </div>
+      <div class="rc-grid" id="cardsPreview"></div>
+      <p style="text-align:center;margin-top:28px;"><a href="cards.html" class="btn">See all cards</a></p>
+    </div>
+  </section>
+
   <!-- HOW IT WORKS -->
   <section id="how" class="how">
     <div class="wrap">
@@ -304,6 +323,7 @@
           <h4>Shop</h4>
           <a href="design-page.html">Custom Graded Slab</a>
           <a href="design-page.html">Custom Card (Raw)</a>
+          <a href="cards.html">Real Cards For Sale</a>
           <a href="design-page.html">Buy 1 Get 1 50% Off</a>
         </div>
         <div class="foot-col">
@@ -321,12 +341,14 @@
         </div>
       </div>
       <p class="disclaimer">
-        Card Vault Customs creates original, custom, fan-made novelty cards and display slabs. Our products are <b>not</b> authentic graded cards and are <b>not</b> affiliated with, endorsed by, or licensed by Nintendo, The Pokémon Company, Bandai, or any other rights holder. Any "grade" shown is a cosmetic, customer-selected design element. All trademarks are property of their respective owners.
+        Card Vault Customs creates original, custom, fan-made novelty cards and display slabs. Our custom products are <b>not</b> authentic graded cards. Real trading cards are sold separately on our <a href="cards.html" style="text-decoration:underline;">Real Cards</a> page. We are <b>not</b> affiliated with, endorsed by, or licensed by Nintendo, The Pokémon Company, Bandai, or any other rights holder. Any "grade" shown on a custom product is a cosmetic, customer-selected design element. All trademarks are property of their respective owners.
       </p>
     </div>
   </footer>
 
   <script src="site.js"></script>
+  <script src="cards-data.js"></script>
+  <script src="cards.js"></script>
   <script>
     (function () {
       var main = document.getElementById('showMain');

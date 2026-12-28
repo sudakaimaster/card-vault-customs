@@ -1,7 +1,7 @@
 /* Shared site behavior: announcement bar text + mobile menu toggle.
    Edit the promo in ONE place here and every page updates. */
 (function () {
-  var DEFAULT = '★ Free shipping on orders over $75 CAD · Buy 1 Get 1 50% Off ★';
+  var DEFAULT = '★ Free shipping on custom orders over $75 CAD · Buy 1 Get 1 50% Off ★';
 
   /* Seasonal banners, checked in order — first match wins. Dates are Eastern,
      expressed as UTC. Order-by dates come from the published 4-7 business day
@@ -21,7 +21,7 @@
     { from: '2026-12-12T05:00:00Z', to: '2026-12-26T05:00:00Z',
       text: '★ Ordering now? Arrives after Christmas — perfect for New Year ★' },
     { from: '2026-12-26T05:00:00Z', to: '2027-01-04T05:00:00Z',
-      text: '★ Boxing Week — 15% off everything with BOXING15 ★' },
+      text: '★ Boxing Week — 15% off custom cards with BOXING15 ★' },
     { from: '2027-01-07T05:00:00Z', to: '2027-01-27T05:00:00Z',
       text: "★ Valentine's order-by: Jan 21 for the US · Jan 26 for Canada ★" }
   ];
@@ -37,7 +37,7 @@
 
   var ANNOUNCE = announcement();
 
-  document.querySelectorAll('.announce').forEach(function (el) {
+  document.querySelectorAll('.announce:not([data-fixed])').forEach(function (el) {
     el.textContent = ANNOUNCE;
   });
 
@@ -69,9 +69,11 @@
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbx9B6yhtZoRbS_UzsG_swxRCB1FVlmJQ3-9Q2JLlrzzXO4Emyaqe6fEXtP2HwdsoYnv/exec';
   var CONSENT  = 'Opted in to Card Vault Customs offers and holiday drops via site popup.';
 
-  // Never interrupt someone mid-order or just after they've paid.
+  // Never interrupt someone mid-order or just after they've paid. The cards page
+  // is out too: the code is for custom orders and doesn't apply to real cards.
   var path = location.pathname.toLowerCase();
-  if (path.indexOf('design-page') > -1 || path.indexOf('thankyou') > -1) return;
+  if (path.indexOf('design-page') > -1 || path.indexOf('thankyou') > -1 ||
+      /\/cards(\.html)?$/.test(path)) return;
 
   // Private browsing can throw on localStorage; a visitor seeing the popup twice
   // is a far smaller problem than the script dying here.
