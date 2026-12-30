@@ -59,7 +59,7 @@ window.CVC_CARDS = [
     type: 'case',
     status: 'available',
     name: 'Acrylic Magnetic ETB Case',
-    fits: 'standard Pokémon ETBs',
+    fits: 'standard and Pokémon Center ETBs',
     size: '19 × 9 × 16.8 cm',
     thickness: '5 mm clear acrylic',
     lid: 'Magnetic lid, 6 magnets',
@@ -71,7 +71,7 @@ window.CVC_CARDS = [
     photos: [
       { src: 'images/cards/etb-case-magnetic.webp', caption: 'Case shown with an Elite Trainer Box for size. The box is not included.' }
     ],
-    notes: 'Pokémon Center and oversized Elite Trainer Boxes may not fit. Not sure? Message us with the set name before you order.'
+    notes: 'Fits standard and Pokémon Center Elite Trainer Boxes. Not sure about another box? Message us with the set name before you order.'
   }
 
   /* RAW CARD TEMPLATE: copy from the { to the }, and put a comma after the
