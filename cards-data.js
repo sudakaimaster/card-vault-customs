@@ -69,7 +69,7 @@ window.CVC_CARDS = [
     shipping: 5,
     payLink: '',
     photos: [
-      { src: 'images/cards/etb-case-magnetic.webp', caption: 'Case shown with an Elite Trainer Box for size. The box is not included.' }
+      { src: 'images/cards/etb-case-magnetic.webp?v=2', caption: 'Case with an Elite Trainer Box for size. The box is not included.' }
     ],
     notes: 'Fits standard and Pokémon Center Elite Trainer Boxes. Not sure about another box? Message us with the set name before you order.'
   }
