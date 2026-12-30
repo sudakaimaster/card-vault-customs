@@ -24,7 +24,7 @@
   "sameAs": ["https://www.instagram.com/cardvaultcustoms"]
 }
 </script>
-<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="styles.css?v=2" />
 <style>
   /* ---------- Hero ---------- */
   .hero { padding: 76px 0 64px; }
@@ -181,6 +181,7 @@
       <nav class="nav-links">
         <a href="design-page.html">Custom Cards</a>
         <a href="cards.html">Slabs &amp; Cards</a>
+        <a href="cases.html">ETB Cases</a>
         <a href="#how">How It Works</a>
         <a href="faq.html">FAQ</a>
       </nav>
@@ -194,6 +195,7 @@
     <nav class="mobile-menu" id="mobileMenu">
       <a href="design-page.html">Custom Cards</a>
       <a href="cards.html">Slabs &amp; Cards</a>
+      <a href="cases.html">ETB Cases</a>
       <a href="#how">How It Works</a>
       <a href="faq.html">FAQ</a>
     </nav>
@@ -270,6 +272,19 @@
     </div>
   </section>
 
+  <!-- ETB CASES: filled from cards-data.js, stays hidden until a case is listed -->
+  <section id="cases-for-sale" hidden>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Protect &amp; Display</div>
+        <h2>Acrylic ETB Cases</h2>
+        <p>Clear display cases for your Elite Trainer Boxes.</p>
+      </div>
+      <div class="rc-grid" id="casesPreview"></div>
+      <div class="rc-more"><a href="cases.html" class="btn">Shop ETB cases</a></div>
+    </div>
+  </section>
+
   <!-- HOW IT WORKS -->
   <section id="how" class="how">
     <div class="wrap">
@@ -329,6 +344,7 @@
           <a href="design-page.html">Custom Graded Slab</a>
           <a href="design-page.html">Custom Card (Raw)</a>
           <a href="cards.html">Slabs &amp; Cards For Sale</a>
+          <a href="cases.html">Acrylic ETB Cases</a>
           <a href="design-page.html">Buy 1 Get 1 50% Off</a>
         </div>
         <div class="foot-col">
@@ -353,7 +369,7 @@
 
   <script src="site.js"></script>
   <script src="cards-data.js"></script>
-  <script src="cards.js"></script>
+  <script src="cards.js?v=3"></script>
   <script>
     (function () {
       var main = document.getElementById('showMain');

@@ -69,11 +69,11 @@
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbx9B6yhtZoRbS_UzsG_swxRCB1FVlmJQ3-9Q2JLlrzzXO4Emyaqe6fEXtP2HwdsoYnv/exec';
   var CONSENT  = 'Opted in to Card Vault Customs offers and holiday drops via site popup.';
 
-  // Never interrupt someone mid-order or just after they've paid. The cards page
-  // is out too: the code is for custom orders and doesn't apply to real cards.
+  // Never interrupt someone mid-order or just after they've paid. The cards and
+  // cases pages are out too: the code is only for custom card orders.
   var path = location.pathname.toLowerCase();
   if (path.indexOf('design-page') > -1 || path.indexOf('thankyou') > -1 ||
-      /\/cards(\.html)?$/.test(path)) return;
+      /\/(cards|cases)(\.html)?$/.test(path)) return;
 
   // Private browsing can throw on localStorage; a visitor seeing the popup twice
   // is a far smaller problem than the script dying here.

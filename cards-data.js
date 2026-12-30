@@ -1,7 +1,7 @@
 /* ============================================================
-   REAL CARDS FOR SALE: this is the only file you edit to add,
-   change or sell a card. The cards page and the homepage both
-   read from it.
+   CARDS AND ETB CASES FOR SALE: this is the only file you edit
+   to add, change or sell one. The cards page, the ETB cases page
+   and the homepage all read from it.
 
    ADD A CARD    copy a block below, paste it at the top of the list,
                  change the details, and put its photos in images/cards/
@@ -11,7 +11,7 @@
 
    id        short and unique, no spaces. It becomes the shareable link:
              cardvaultcustoms.com/cards.html#blastoise-ex-151-tag10
-   type      'slab' for graded, 'raw' for ungraded
+   type      'slab' for graded, 'raw' for ungraded, 'case' for an ETB case
    price     CAD, numbers only, NOT including shipping
    shipping  tracked shipping within Canada, CAD, numbers only. It is added on
              top of the price. Everywhere else is quoted by message. The free
@@ -53,6 +53,25 @@ window.CVC_CARDS = [
       { src: 'images/cards/blastoise-ex-151-tag10-2.webp', caption: 'Original photo, unedited' }
     ],
     notes: 'You will receive the exact slab pictured. Please look at the unedited photo for the condition of the case.'
+  },
+  {
+    id: 'etb-case-magnetic',
+    type: 'case',
+    status: 'available',
+    name: 'Acrylic Magnetic ETB Case',
+    fits: 'standard Pokémon ETBs',
+    size: '19 × 9 × 16.8 cm',
+    thickness: '5 mm clear acrylic',
+    lid: 'Magnetic lid, 6 magnets',
+    colour: 'Clear',
+    included: 'Case and a microfiber cleaning cloth. Elite Trainer Box not included',
+    price: 25,
+    shipping: 5,
+    payLink: '',
+    photos: [
+      { src: 'images/cards/etb-case-magnetic.webp', caption: 'Case shown with an Elite Trainer Box for size. The box is not included.' }
+    ],
+    notes: 'Pokémon Center and oversized Elite Trainer Boxes may not fit. Not sure? Message us with the set name before you order.'
   }
 
   /* RAW CARD TEMPLATE: copy from the { to the }, and put a comma after the
@@ -75,6 +94,30 @@ window.CVC_CARDS = [
     photos: [
       { src: 'images/cards/card-name-front.webp', caption: 'Front' },
       { src: 'images/cards/card-name-back.webp', caption: 'Back' }
+    ],
+    notes: ''
+  }
+  */
+
+  /* ETB CASE TEMPLATE: list each kind of case once, however many you have.
+     Use status 'sold' when you run out; the site shows it as "Sold out".
+     Leave a detail as '' if you don't know it and it won't be shown.
+
+  {
+    id: 'etb-case-standard',
+    type: 'case',
+    status: 'available',
+    name: 'Acrylic ETB Case',
+    fits: 'standard Pokémon ETBs',
+    size: '',
+    thickness: '',
+    lid: '',
+    colour: 'Clear',
+    price: 0,
+    shipping: 0,
+    payLink: '',
+    photos: [
+      { src: 'images/cards/etb-case-front.webp', caption: 'Front' }
     ],
     notes: ''
   }

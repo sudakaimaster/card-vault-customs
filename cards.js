@@ -1,5 +1,5 @@
-/* Displays the real cards listed in cards-data.js.
-   Runs on cards.html (full list, filters, detail window) and on the
+/* Displays the cards and ETB cases listed in cards-data.js.
+   Runs on cards.html and cases.html (full list, detail window) and on the
    homepage (a short preview that hides itself when nothing is for sale). */
 (function () {
   var CARDS = window.CVC_CARDS || [];
@@ -15,10 +15,12 @@
   function money(n) {
     return '$' + Number(n).toLocaleString('en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
+  function isCase(c) { return c.type === 'case'; }
   function gradeText(c) {
+    if (isCase(c)) return 'Acrylic case';
     return c.type === 'slab' ? [c.grader, c.grade].filter(Boolean).join(' ') : (c.condition || 'Raw');
   }
-  // Real cards never get the custom-order free shipping offer, so the cost is
+  // Nothing here gets the custom-order free shipping offer, so the cost is
   // spelled out next to the price. A card with no amount set is quoted by message.
   function shippingText(c) {
     var ask = '<a href="' + DM + '" target="_blank" rel="noopener">message us for a quote</a>';
@@ -35,33 +37,40 @@
 
   function tile(c, base) {
     var p = (c.photos || [])[0];
-    var flag = c.status === 'sold' ? 'Sold' : (c.status === 'hold' ? 'On hold' : '');
+    var flag = c.status === 'sold' ? (isCase(c) ? 'Sold out' : 'Sold') : (c.status === 'hold' ? 'On hold' : '');
     return '<a class="rc-card' + (c.status === 'sold' ? ' is-sold' : '') + '" href="' + base + '#' + esc(c.id) + '">' +
       '<div class="rc-photo">' +
-        (p ? '<img src="' + esc(p.src) + '" loading="lazy" alt="' + esc(c.name + ' ' + c.number + ', ' + gradeText(c)) + '">' : '') +
+        (p ? '<img src="' + esc(p.src) + '" loading="lazy" alt="' + esc([c.name, c.number].filter(Boolean).join(' ') + ', ' + gradeText(c)) + '">' : '<span class="rc-nophoto">Photo coming soon</span>') +
         (flag ? '<span class="rc-flag">' + flag + '</span>' : '') +
       '</div>' +
       '<div class="rc-body">' +
         '<span class="rc-grade">' + esc(gradeText(c)) + '</span>' +
         '<h3>' + esc(c.name) + '</h3>' +
-        '<p>' + esc([c.set, c.number].filter(Boolean).join(' · ')) + '</p>' +
-        '<div class="rc-price">' + (c.status === 'sold' ? 'Sold' : money(c.price) + ' <span>CAD + shipping</span>') + '</div>' +
+        '<p>' + esc(isCase(c) ? (c.fits ? 'Fits ' + c.fits : '') : [c.set, c.number].filter(Boolean).join(' · ')) + '</p>' +
+        '<div class="rc-price">' + (c.status === 'sold' ? (isCase(c) ? 'Sold out' : 'Sold') : money(c.price) + ' <span>CAD + shipping</span>') + '</div>' +
       '</div></a>';
   }
 
-  /* ---------- homepage preview ---------- */
-  var preview = $('cardsPreview');
-  if (preview) {
-    var live = CARDS.filter(function (c) { return c.status === 'available'; }).slice(0, 3);
-    if (live.length) {
-      preview.innerHTML = live.map(function (c) { return tile(c, 'cards.html'); }).join('');
-      $('cards-for-sale').hidden = false;
-    }
+  /* ---------- homepage previews ---------- */
+  // Each section stays hidden until it has something available.
+  function preview(boxId, sectionId, page, wanted) {
+    var box = $(boxId);
+    if (!box) return;
+    var live = CARDS.filter(function (c) { return c.status === 'available' && wanted(c); }).slice(0, 3);
+    if (!live.length) return;
+    box.innerHTML = live.map(function (c) { return tile(c, page); }).join('');
+    $(sectionId).hidden = false;
   }
+  preview('cardsPreview', 'cards-for-sale', 'cards.html', function (c) { return !isCase(c); });
+  preview('casesPreview', 'cases-for-sale', 'cases.html', isCase);
 
   /* ---------- full page ---------- */
   var grid = $('cardsGrid');
   if (!grid) return;
+
+  // cases.html lists only cases, cards.html only cards.
+  var casePage = grid.getAttribute('data-scope') === 'case';
+  CARDS = CARDS.filter(function (c) { return isCase(c) === casePage; });
 
   var dialog = $('cardDialog');
   var filter = 'all';
@@ -70,7 +79,7 @@
     var list = sorted(CARDS.filter(function (c) { return filter === 'all' || c.type === filter; }));
     grid.innerHTML = list.length
       ? list.map(function (c) { return tile(c, ''); }).join('')
-      : '<div class="rc-empty"><b>Nothing listed here right now.</b><br>New cards are added as we get them. ' +
+      : '<div class="rc-empty"><b>Nothing listed here right now.</b><br>' + (casePage ? 'More cases are on the way. ' : 'New cards are added as we get them. ') +
         '<a href="https://www.instagram.com/cardvaultcustoms" target="_blank" rel="noopener">Follow us on Instagram</a> to see them first.</div>';
   }
 
@@ -85,10 +94,11 @@
   });
 
   function buyArea(c) {
+    if (c.status === 'sold' && isCase(c)) return '<p class="rc-small">Sold out right now. <a href="' + DM + '" target="_blank" rel="noopener">Message us</a> and we\'ll tell you when more come in.</p>';
     if (c.status === 'sold') return '<p class="rc-small">This card has sold.</p>';
     if (c.status === 'hold') return '<p class="rc-small">On hold for another buyer. <a href="' + DM + '" target="_blank" rel="noopener">Message us</a> and we\'ll tell you if it frees up.</p>';
 
-    var subject = c.name + ' ' + c.number + ' (' + gradeText(c) + ')';
+    var subject = [c.name, c.number].filter(Boolean).join(' ') + ' (' + gradeText(c) + ')';
     var mail = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Question about ' + subject);
     if (/^https:\/\//.test(c.payLink || '')) {
       var ship = Number(c.shipping) || 0;
@@ -101,12 +111,15 @@
 
   function openCard(c) {
     var photos = c.photos || [];
-    var rows = [
+    var rows = (isCase(c) ? [
+      ['Fits', c.fits], ['Inside size', c.size], ['Thickness', c.thickness], ['Lid', c.lid], ['Colour', c.colour],
+      ['Included', c.included || 'Case only, no ETB']
+    ] : [
       ['Set', c.set], ['Card number', c.number], ['Rarity', c.rarity], ['Year', c.year], ['Language', c.language],
       ['Grade', c.type === 'slab' ? [c.grader, c.grade, c.gradeLabel].filter(Boolean).join(' ') : ''],
       ['Cert number', c.cert],
       ['Condition', c.type === 'raw' ? [c.condition, '(ungraded, our opinion)'].filter(Boolean).join(' ') : '']
-    ].filter(function (r) { return r[1]; });
+    ]).filter(function (r) { return r[1]; });
 
     $('cardDetail').innerHTML =
       '<div class="rc-gallery">' +
@@ -116,7 +129,7 @@
         }).join('') + '</div>' : '') +
       '</div>' +
       '<div class="rc-info">' +
-        '<span class="rc-grade">' + (c.type === 'slab' ? 'Graded slab' : 'Raw card') + '</span>' +
+        '<span class="rc-grade">' + (isCase(c) ? 'Acrylic case' : (c.type === 'slab' ? 'Graded slab' : 'Raw card')) + '</span>' +
         '<h2 id="cardDialogTitle">' + esc(c.name) + '</h2>' +
         '<div class="rc-price">' + money(c.price) + ' <span>CAD</span></div>' +
         (c.status === 'sold' ? '' : '<p class="rc-ship">' + shippingText(c) + '</p>') +
